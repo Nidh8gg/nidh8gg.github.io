@@ -1,0 +1,34 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.root {
+  @include flex-fill();
+  overflow: hidden;
+}
+
+.outerContainer {
+  @include flex-fill();
+  overflow: hidden;
+}
+
+.innerContainer {
+  @include flex-fill();
+  width: 100%;
+  align-self: center;
+  overflow: hidden;
+}
+
+.innerContainerWide {
+  max-width: $web-max-width;
+  border-left-width: $border-thin;
+  border-right-width: $border-thin;
+}
+
+.loadingShell {
+  @include flex-fill();
+}
+
+@include themed-bg('outerBg', background);
+@include themed-bg('outerWebBg', webOuterBg);
+@include themed-bg('innerBg', background);
+@include themed-border('innerBorder', border);

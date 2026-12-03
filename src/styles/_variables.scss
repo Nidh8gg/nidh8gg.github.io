@@ -1,0 +1,62 @@
+// Общие дизайн-токены приложения TooL (отступы, скругления, типографика, размеры)
+
+// Шкала отступов
+$space-2xs: 2px;
+$space-xs: 4px;
+$space-sm: 8px;
+$space-md: 12px;
+$space-base: 16px;
+$space-lg: 20px;
+$space-xl: 24px;
+$space-2xl: 32px;
+
+// Радиусы скругления
+$radius-xs: 4px;
+$radius-sm: 8px;
+$radius-md: 10px;
+$radius-lg: 12px;
+$radius-xl: 14px;
+$radius-2xl: 16px;
+$radius-pill: 20px;
+$radius-full: 28px;
+
+// Размеры шрифтов
+$font-2xs: 11px;
+$font-xs: 12px;
+$font-sm: 13px;
+$font-md: 14px;
+$font-base: 15px;
+$font-lg: 16px;
+$font-xl: 17px;
+$font-2xl: 22px;
+$font-title: 24px;
+$font-hero: 26px;
+
+// Начертания шрифтов
+$weight-regular: 400;
+$weight-medium: 500;
+$weight-semibold: 600;
+$weight-bold: 700;
+$weight-extrabold: 800;
+
+// Толщина границ
+$border-thin: 1px;
+$border-thick: 2px;
+
+// Размеры элементов интерфейса и макета
+$web-max-width: 760px;
+$modal-max-width: 400px;
+$calendar-max-width: 360px;
+$fab-size: 56px;
+$checkbox-size: 24px;
+$search-height: 44px;
+$input-height: 42px;
+$textarea-min-height: 88px;
+$swipe-action-width: 92px;
+$progress-height: 10px;
+$mini-progress-height: 6px;
+
+// Прозрачные подложки и тени
+$backdrop-modal: rgba(0, 0, 0, 0.48);
+$backdrop-calendar: rgba(0, 0, 0, 0.45);
+$shadow-color: #000000;

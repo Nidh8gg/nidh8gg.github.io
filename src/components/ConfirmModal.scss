@@ -1,0 +1,61 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.backdrop {
+  flex: 1;
+  background-color: $backdrop-modal;
+  @include flex-center();
+  padding: $space-lg;
+}
+
+.dialog {
+  width: 100%;
+  max-width: $modal-max-width;
+  @include card-surface($radius-2xl, $space-lg);
+}
+
+.header {
+  @include flex-row(center, flex-start, $space-md);
+  margin-bottom: 10px;
+}
+
+.iconBadge {
+  width: 38px;
+  height: 38px;
+  border-radius: $radius-md;
+  @include flex-center();
+}
+
+.title {
+  flex: 1;
+  @include text-token($font-xl, $weight-bold);
+}
+
+.message {
+  @include text-token($font-md, $weight-regular, 20px);
+  margin-bottom: 18px;
+}
+
+.actions {
+  @include flex-row(center, flex-end, 10px);
+}
+
+.button {
+  padding: 10px $space-base;
+  border-radius: $radius-md;
+  min-width: 96px;
+  align-items: center;
+}
+
+.buttonText {
+  @include text-token($font-md, $weight-bold);
+}
+
+@include themed-surface('dialog', surface, border);
+@include themed-bg('iconBadge', dangerLight);
+@include themed-text('title', text);
+@include themed-text('message', textSecondary);
+@include themed-bg('cancelBtn', surfaceSecondary);
+@include themed-text('cancelBtnText', text);
+@include themed-bg('confirmBtn', danger);
+@include themed-text('confirmBtnText', primaryText);

@@ -1,0 +1,150 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.container {
+  @include flex-fill();
+  overflow: hidden;
+}
+
+.header {
+  padding: $space-sm $space-base $space-md;
+}
+
+.headerWeb {
+  padding-top: $space-base;
+}
+
+.title {
+  @include text-token($font-title, $weight-extrabold);
+}
+
+.subtitle {
+  @include text-token($font-sm, $weight-regular);
+  margin-top: $space-2xs;
+}
+
+.createCard {
+  margin: 0 $space-base $space-md;
+  @include card-surface($radius-xl, 14px);
+}
+
+.sectionTitle {
+  @include text-token($font-base, $weight-bold);
+  margin-bottom: 10px;
+}
+
+.inputRow {
+  flex-direction: row;
+  gap: $space-sm;
+}
+
+.input {
+  flex: 1;
+  border-width: $border-thin;
+  border-radius: $radius-md;
+  padding: 0 $space-md;
+  height: $input-height;
+  font-size: $font-base;
+}
+
+.addBtn {
+  width: $input-height;
+  height: $input-height;
+  border-radius: $radius-md;
+  @include flex-center();
+}
+
+.errorText {
+  @include text-token($font-xs, $weight-medium);
+  margin-top: 6px;
+}
+
+.iconRow {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: $space-sm;
+  margin-top: 10px;
+}
+
+.iconOption {
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  border-width: $border-thin;
+  @include flex-center();
+}
+
+.list {
+  @include flex-fill();
+}
+
+.listContent {
+  padding: 0 $space-base $space-xl;
+}
+
+.categoryCard {
+  @include flex-row(center, flex-start, 10px);
+  @include card-surface($radius-xl, 14px);
+  margin-bottom: 10px;
+}
+
+.categoryMain {
+  @include flex-row(center, flex-start, $space-md);
+  flex: 1;
+}
+
+.iconBadge {
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  @include flex-center();
+}
+
+.categoryInfo {
+  flex: 1;
+  gap: 3px;
+}
+
+.nameRow {
+  @include flex-row(center, flex-start, $space-sm);
+}
+
+.categoryName {
+  @include text-token($font-lg, $weight-semibold);
+}
+
+.systemTag {
+  padding: $space-2xs 7px;
+  border-radius: 6px;
+}
+
+.systemTagText {
+  @include text-token($font-2xs, $weight-semibold);
+}
+
+.countsText {
+  font-size: $font-sm;
+}
+
+.deleteIconBtn {
+  padding: 6px;
+}
+
+.chevronBtn {
+  padding: $space-xs;
+}
+
+@include themed-bg('container', background);
+@include themed-text('title', text);
+@include themed-text('subtitle', textSecondary);
+@include themed-text('muted', textMuted);
+@include themed-text('error', danger);
+@include themed-surface('card', surface, border);
+@include themed-surface('input', background, border);
+@include themed-border('inputFocused', primary);
+@include themed-border('inputError', danger);
+@include themed-bg('addBtn', primary);
+@include themed-surface('iconOption', background, border);
+@include themed-surface('iconOptionSelected', primaryLight, primary);
+@include themed-bg('iconBadge', primaryLight);
+@include themed-bg('secondaryBg', surfaceSecondary);

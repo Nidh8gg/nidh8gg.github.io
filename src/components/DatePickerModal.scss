@@ -1,0 +1,93 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.backdrop {
+  flex: 1;
+  background-color: $backdrop-calendar;
+  @include flex-center();
+  padding: $space-lg;
+}
+
+.dialog {
+  width: 100%;
+  max-width: $calendar-max-width;
+  @include card-surface($radius-2xl, $space-base);
+}
+
+.header {
+  @include flex-row(center, space-between);
+  margin-bottom: $space-md;
+}
+
+.navButton {
+  padding: 6px;
+}
+
+.monthTitle {
+  @include text-token($font-lg, $weight-bold);
+}
+
+.weekRow {
+  flex-direction: row;
+  margin-bottom: 6px;
+}
+
+.weekday {
+  width: 14.28%;
+  text-align: center;
+  @include text-token($font-xs, $weight-semibold);
+}
+
+.grid {
+  flex-direction: row;
+  flex-wrap: wrap;
+}
+
+.dayCell {
+  width: 14.28%;
+  aspect-ratio: 1;
+  @include flex-center();
+  border-radius: $radius-md;
+}
+
+.dayCellToday {
+  border-width: $border-thin;
+}
+
+.dayText {
+  font-size: $font-md;
+}
+
+.dayTextNormal {
+  font-weight: $weight-regular;
+}
+
+.dayTextHighlight {
+  font-weight: $weight-bold;
+}
+
+.footer {
+  @include flex-row(center, flex-end, 10px);
+  margin-top: 14px;
+}
+
+.footerButton {
+  padding: $space-sm 14px;
+  border-radius: $radius-md;
+}
+
+.footerText {
+  @include text-token($font-md, $weight-semibold);
+}
+
+@include themed-surface('dialog', surface, border);
+@include themed-text('monthTitle', text);
+@include themed-text('weekday', textMuted);
+@include themed-border('dayToday', primary);
+@include themed-bg('daySelected', primary);
+@include themed-text('dayText', text);
+@include themed-text('dayTextSelected', primaryText);
+@include themed-bg('clearBtn', surfaceSecondary);
+@include themed-text('clearBtnText', textSecondary);
+@include themed-bg('closeBtn', primaryLight);
+@include themed-text('closeBtnText', primarySoftText);

@@ -1,0 +1,18 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.webBackButton {
+  padding: 6px;
+  margin-left: $space-xs;
+  margin-right: $space-sm;
+  border-radius: $radius-sm;
+}
+
+.tabBarItem {
+  @include flex-center();
+  padding: 2px 0;
+}
+
+.tabBarLabel {
+  @include text-token($font-2xs, $weight-semibold, 14px);
+}

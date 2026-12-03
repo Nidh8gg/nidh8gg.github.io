@@ -1,0 +1,117 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.swipeContainer {
+  border-radius: $radius-xl;
+  margin-bottom: 10px;
+  overflow: hidden;
+  position: relative;
+}
+
+.foregroundCard {
+  border-radius: $radius-xl;
+}
+
+.deleteBackdrop {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: $radius-xl;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.deleteAction {
+  width: $swipe-action-width;
+  height: 100%;
+  @include flex-center();
+  gap: $space-xs;
+}
+
+.deleteActionText {
+  @include text-token($font-xs, $weight-bold);
+}
+
+.card {
+  @include flex-row(flex-start, flex-start, $space-md);
+  @include card-surface($radius-xl, 14px);
+}
+
+.checkbox {
+  width: $checkbox-size;
+  height: $checkbox-size;
+  border-radius: 7px;
+  border-width: $border-thick;
+  @include flex-center();
+  margin-top: $space-2xs;
+  background-color: transparent;
+}
+
+.content {
+  gap: 6px;
+}
+
+.cardBody {
+  flex: 1;
+}
+
+.inlineDeleteBtn {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  @include flex-center();
+}
+
+.title {
+  @include text-token($font-lg, $weight-semibold, 22px);
+}
+
+.titleCompleted {
+  text-decoration-line: line-through;
+}
+
+.description {
+  @include text-token($font-sm, $weight-regular, 18px);
+}
+
+.metaRow {
+  @include flex-row(flex-start, flex-start, 6px);
+  flex-wrap: wrap;
+  margin-top: $space-2xs;
+}
+
+.badge {
+  @include flex-row(center, flex-start, $space-xs);
+  padding: $space-xs $space-sm;
+  border-radius: $radius-sm;
+}
+
+.priorityDot {
+  width: 7px;
+  height: 7px;
+  border-radius: $radius-xs;
+}
+
+.badgeText {
+  @include text-token($font-xs, $weight-medium);
+}
+
+@include themed-bg('deleteBackdrop', danger);
+@include themed-text('deleteActionText', primaryText);
+@include themed-surface('card', surface, border);
+@include themed-bg('surfaceBg', surface);
+@include themed-border('checkboxBorder', textMuted);
+@include themed-surface('checkboxChecked', primary, primary);
+@include themed-text('title', text);
+@include themed-text('titleMuted', textMuted);
+@include themed-text('description', textSecondary);
+@include themed-bg('badge', surfaceSecondary);
+@include themed-bg('badgeOverdue', dangerLight);
+@include themed-bg('badgeToday', primaryLight);
+@include themed-text('badgeText', textSecondary);
+@include themed-text('dueOverdue', danger);
+@include themed-text('dueToday', primarySoftText);
+@include themed-text('dueUpcoming', textMuted);
+@include themed-bg('deleteHover', dangerLight);

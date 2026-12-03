@@ -1,0 +1,109 @@
+@use 'variables' as *;
+@use 'themes' as *;
+
+// Базовый флекс-контейнер с защитой от переполнения в Web Flexbox
+@mixin flex-fill($clamp-min: true) {
+  flex: 1;
+  @if $clamp-min {
+    min-height: 0;
+  }
+}
+
+// Центрирование содержимого по обеим осям
+@mixin flex-center() {
+  align-items: center;
+  justify-content: center;
+}
+
+// Горизонтальный ряд с выравниванием и отступом
+@mixin flex-row($align: center, $justify: flex-start, $gap: 0) {
+  flex-direction: row;
+  align-items: $align;
+  @if $justify != flex-start {
+    justify-content: $justify;
+  }
+  @if $gap != 0 {
+    gap: $gap;
+  }
+}
+
+// Карточка с рамкой и скруглением
+@mixin card-surface($radius: $radius-xl, $padding: 14px) {
+  border-radius: $radius;
+  border-width: $border-thin;
+  padding: $padding;
+}
+
+// Чип/пилюля фильтра или категории
+@mixin chip-base($px: 12px, $py: 7px, $radius: $radius-pill) {
+  @include flex-row(center, flex-start, 6px);
+  padding: $py $px;
+  border-radius: $radius;
+  border-width: $border-thin;
+}
+
+// Кнопка-действие в формах и модалках
+@mixin action-button($py: 12px, $radius: $radius-lg, $gap: $space-sm) {
+  @include flex-row(center, center, $gap);
+  padding: $py 0;
+  border-radius: $radius;
+}
+
+// Кроссплатформенная тень для плавающей кнопки (FAB)
+@mixin shadow-elevated() {
+  elevation: 5;
+  shadow-color: $shadow-color;
+  shadow-offset: 0 3px;
+  shadow-opacity: 0.25;
+  shadow-radius: 5px;
+}
+
+// Типографика
+@mixin text-token($size, $weight: $weight-regular, $line-height: null) {
+  font-size: $size;
+  @if $weight != $weight-regular {
+    font-weight: $weight;
+  }
+  @if $line-height != null {
+    line-height: $line-height;
+  }
+}
+
+// Генерация пар классов для светлой и темной темы
+@mixin themed-bg($name, $token) {
+  .#{$name}Light {
+    background-color: theme-color('light', $token);
+  }
+  .#{$name}Dark {
+    background-color: theme-color('dark', $token);
+  }
+}
+
+@mixin themed-text($name, $token) {
+  .#{$name}Light {
+    color: theme-color('light', $token);
+  }
+  .#{$name}Dark {
+    color: theme-color('dark', $token);
+  }
+}
+
+@mixin themed-border($name, $token: border) {
+  .#{$name}Light {
+    border-color: theme-color('light', $token);
+  }
+  .#{$name}Dark {
+    border-color: theme-color('dark', $token);
+  }
+}
+
+@mixin themed-surface($name, $bg-token: surface, $border-token: border) {
+  .#{$name}Light {
+    background-color: theme-color('light', $bg-token);
+    border-color: theme-color('light', $border-token);
+  }
+  .#{$name}Dark {
+    background-color: theme-color('dark', $bg-token);
+    border-color: theme-color('dark', $border-token);
+  }
+}

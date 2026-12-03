@@ -1,0 +1,190 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.container {
+  @include flex-fill();
+  overflow: hidden;
+}
+
+.header {
+  @include flex-row(center, space-between);
+  padding: $space-sm $space-base $space-md;
+}
+
+.headerWeb {
+  padding-top: $space-base;
+}
+
+.appTitle {
+  @include text-token($font-hero, $weight-extrabold);
+  letter-spacing: -0.5px;
+}
+
+.dateSubtitle {
+  @include text-token($font-sm, $weight-regular);
+  margin-top: $space-2xs;
+}
+
+.counterPill {
+  padding: 6px $space-md;
+  border-radius: $radius-pill;
+}
+
+.counterText {
+  @include text-token($font-sm, $weight-bold);
+}
+
+.searchBox {
+  @include flex-row(center, flex-start, $space-sm);
+  margin: 0 $space-base;
+  padding: 0 $space-md;
+  height: $search-height;
+  border-radius: $radius-lg;
+  border-width: $border-thin;
+}
+
+.searchInput {
+  flex: 1;
+  font-size: $font-base;
+  padding: 0;
+}
+
+.segmentedControl {
+  flex-direction: row;
+  margin: 10px $space-base 0;
+  padding: 3px;
+  border-radius: $radius-md;
+}
+
+.segmentButton {
+  flex: 1;
+  padding: 7px 0;
+  border-radius: $radius-sm;
+  align-items: center;
+}
+
+.segmentText {
+  font-size: $font-sm;
+}
+
+.segmentTextRegular {
+  font-weight: $weight-medium;
+}
+
+.segmentTextActive {
+  font-weight: $weight-bold;
+}
+
+.chipsWrapper {
+  margin-top: 10px;
+}
+
+.chipsContent {
+  flex-direction: row;
+  flex-wrap: wrap;
+  padding: 0 $space-base;
+  gap: $space-sm;
+}
+
+.chip {
+  @include chip-base(12px, 7px, $radius-pill);
+}
+
+.chipText {
+  @include text-token($font-sm, $weight-medium);
+}
+
+.toolbarRow {
+  @include flex-row(center, space-between, $space-sm);
+  flex-wrap: wrap;
+  padding: 0 $space-base;
+  margin-top: 10px;
+  margin-bottom: $space-sm;
+}
+
+.priorityList {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.smallChip {
+  padding: 5px 9px;
+  border-radius: $radius-sm;
+  border-width: $border-thin;
+  background-color: transparent;
+}
+
+.smallChipText {
+  @include text-token($font-xs, $weight-semibold);
+}
+
+.sortButton {
+  @include flex-row(center, flex-start, $space-xs);
+  padding: 6px 10px;
+  border-radius: $radius-sm;
+  border-width: $border-thin;
+}
+
+.sortText {
+  @include text-token($font-xs, $weight-semibold);
+}
+
+.list {
+  @include flex-fill();
+}
+
+.listContent {
+  padding: $space-xs $space-base 96px;
+}
+
+.emptyList {
+  flex-grow: 1;
+  justify-content: center;
+  padding: 0 $space-2xl;
+}
+
+.emptyState {
+  align-items: center;
+  gap: $space-sm;
+}
+
+.emptyTitle {
+  @include text-token($font-xl, $weight-bold);
+  margin-top: 6px;
+}
+
+.emptySubtitle {
+  @include text-token($font-md, $weight-regular, 20px);
+  text-align: center;
+}
+
+.fab {
+  position: absolute;
+  right: $space-lg;
+  bottom: $space-lg;
+  width: $fab-size;
+  height: $fab-size;
+  border-radius: $radius-full;
+  @include flex-center();
+  @include shadow-elevated();
+}
+
+@include themed-bg('container', background);
+@include themed-text('title', text);
+@include themed-text('subtitle', textSecondary);
+@include themed-text('muted', textMuted);
+@include themed-bg('counterPill', primaryLight);
+@include themed-text('counterText', primarySoftText);
+@include themed-surface('searchBox', surface, border);
+@include themed-border('searchBoxFocused', primary);
+@include themed-bg('segmentedBg', surfaceSecondary);
+@include themed-bg('segmentActive', surface);
+@include themed-text('segmentTextActive', primary);
+@include themed-surface('chip', surface, border);
+@include themed-surface('chipSelected', primary, primary);
+@include themed-text('chipTextSelected', primaryText);
+@include themed-border('smallChipBorder', border);
+@include themed-surface('smallChipSelected', primaryLight, primary);
+@include themed-surface('sortBtn', surface, border);
+@include themed-bg('fab', primary);

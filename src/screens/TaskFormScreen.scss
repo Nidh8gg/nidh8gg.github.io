@@ -1,0 +1,105 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.container {
+  @include flex-fill();
+  overflow: hidden;
+}
+
+.flex {
+  @include flex-fill();
+}
+
+.scrollContent {
+  padding: $space-base $space-base $space-2xl;
+}
+
+.label {
+  @include text-token($font-md, $weight-bold);
+  margin-top: 14px;
+  margin-bottom: $space-sm;
+}
+
+.input {
+  border-width: $border-thin;
+  border-radius: $radius-lg;
+  padding: 11px 14px;
+  font-size: $font-base;
+}
+
+.textarea {
+  min-height: $textarea-min-height;
+}
+
+.errorText {
+  @include text-token($font-sm, $weight-medium);
+  margin-top: 5px;
+}
+
+.priorityRow {
+  flex-direction: row;
+  gap: $space-sm;
+}
+
+.priorityBtn {
+  flex: 1;
+  padding: 10px 0;
+  border-radius: $radius-md;
+  border-width: $border-thin;
+  align-items: center;
+}
+
+.priorityText {
+  @include text-token($font-md, $weight-semibold);
+}
+
+.wrapRow {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: $space-sm;
+}
+
+.chip {
+  @include chip-base(12px, 8px, $radius-md);
+}
+
+.chipText {
+  @include text-token($font-sm, $weight-semibold);
+}
+
+.actions {
+  margin-top: 28px;
+  gap: $space-md;
+}
+
+.saveButton {
+  @include action-button(14px, $radius-lg, $space-sm);
+}
+
+.saveButtonText {
+  @include text-token($font-lg, $weight-bold);
+}
+
+.deleteButton {
+  @include action-button(13px, $radius-lg, $space-sm);
+  border-width: $border-thin;
+}
+
+.deleteButtonText {
+  @include text-token($font-base, $weight-bold);
+}
+
+@include themed-bg('container', background);
+@include themed-text('label', text);
+@include themed-text('subtitle', textSecondary);
+@include themed-text('error', danger);
+@include themed-surface('input', surface, border);
+@include themed-border('inputFocused', primary);
+@include themed-border('inputError', danger);
+@include themed-surface('chip', surface, border);
+@include themed-surface('chipSelected', primary, primary);
+@include themed-surface('calendarChip', primaryLight, primary);
+@include themed-text('calendarChipText', primarySoftText);
+@include themed-text('selectedText', primaryText);
+@include themed-bg('saveBtn', primary);
+@include themed-surface('deleteBtn', dangerLight, danger);

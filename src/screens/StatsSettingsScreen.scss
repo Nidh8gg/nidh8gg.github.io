@@ -1,0 +1,195 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.container {
+  @include flex-fill();
+  overflow: hidden;
+}
+
+.scroll {
+  @include flex-fill();
+}
+
+.scrollContent {
+  padding: $space-base $space-base $space-2xl;
+}
+
+.screenTitle {
+  @include text-token($font-title, $weight-extrabold);
+  margin-bottom: 14px;
+}
+
+.card {
+  @include card-surface($radius-2xl, $space-base);
+  margin-bottom: 14px;
+}
+
+.cardTitle {
+  @include text-token($font-xl, $weight-bold);
+  margin-bottom: $space-md;
+}
+
+.metricsRow {
+  flex-direction: row;
+  gap: 10px;
+}
+
+.metricBox {
+  flex: 1;
+  border-radius: $radius-lg;
+  padding: $space-md 0;
+  align-items: center;
+}
+
+.metricValue {
+  @include text-token($font-2xl, $weight-extrabold);
+}
+
+.metricLabel {
+  @include text-token($font-xs, $weight-semibold);
+  margin-top: $space-2xs;
+}
+
+.progressHeader {
+  flex-direction: row;
+  justify-content: space-between;
+  margin-top: $space-base;
+  margin-bottom: 6px;
+}
+
+.progressLabel {
+  @include text-token($font-sm, $weight-semibold);
+}
+
+.progressPercent {
+  @include text-token($font-sm, $weight-bold);
+}
+
+.progressTrack {
+  height: $progress-height;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.progressFill {
+  height: 100%;
+  border-radius: 6px;
+}
+
+.subHeader {
+  @include text-token($font-md, $weight-bold);
+  margin-top: 18px;
+  margin-bottom: 10px;
+}
+
+.catStatRow {
+  margin-bottom: 10px;
+}
+
+.catStatHeader {
+  flex-direction: row;
+  justify-content: space-between;
+  margin-bottom: $space-xs;
+}
+
+.catNameGroup {
+  @include flex-row(center, flex-start, 6px);
+}
+
+.catStatName {
+  @include text-token($font-sm, $weight-semibold);
+}
+
+.catStatCount {
+  @include text-token($font-xs, $weight-semibold);
+}
+
+.miniTrack {
+  height: $mini-progress-height;
+  border-radius: $radius-xs;
+  overflow: hidden;
+}
+
+.miniFill {
+  height: 100%;
+  border-radius: $radius-xs;
+}
+
+.settingRow {
+  @include flex-row(center, space-between);
+  padding: $space-md 0;
+  border-bottom-width: $border-thin;
+}
+
+.settingInfo {
+  @include flex-row(center, flex-start, $space-md);
+  flex: 1;
+  padding-right: $space-md;
+}
+
+.settingTextCol {
+  flex: 1;
+}
+
+.settingTitle {
+  @include text-token($font-base, $weight-semibold);
+}
+
+.settingDesc {
+  @include text-token($font-xs, $weight-regular);
+  margin-top: 1px;
+}
+
+.sortTitle {
+  @include text-token($font-md, $weight-bold);
+  margin-top: 14px;
+  margin-bottom: 10px;
+}
+
+.sortChipsRow {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: $space-sm;
+}
+
+.sortChip {
+  padding: $space-sm 11px;
+  border-radius: $radius-md;
+  border-width: $border-thin;
+}
+
+.sortChipText {
+  @include text-token($font-xs, $weight-semibold);
+}
+
+.clearBtn {
+  @include action-button(12px, $radius-lg, $space-sm);
+  margin-top: 18px;
+}
+
+.clearBtnDisabled {
+  opacity: 0.6;
+}
+
+.clearBtnText {
+  @include text-token($font-md, $weight-bold);
+}
+
+@include themed-bg('container', background);
+@include themed-text('title', text);
+@include themed-text('subtitle', textSecondary);
+@include themed-text('muted', textMuted);
+@include themed-text('primaryText', primary);
+@include themed-text('successText', success);
+@include themed-surface('card', surface, border);
+@include themed-bg('metricBox', background);
+@include themed-bg('trackBg', surfaceSecondary);
+@include themed-bg('primaryFill', primary);
+@include themed-bg('successFill', success);
+@include themed-border('settingBorder', border);
+@include themed-surface('sortChip', background, border);
+@include themed-surface('sortChipSelected', primary, primary);
+@include themed-text('chipSelectedText', primaryText);
+@include themed-bg('clearBtnActive', dangerLight);
+@include themed-bg('clearBtnInactive', surfaceSecondary);
+@include themed-text('dangerText', danger);
