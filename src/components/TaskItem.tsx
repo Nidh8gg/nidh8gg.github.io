@@ -1,5 +1,5 @@
 import { Ionicons } from '@expo/vector-icons';
-import React, { useRef, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   Animated,
   Platform,
@@ -10,6 +10,7 @@ import {
 } from 'react-native';
 import {
   GestureDetector,
+  PanGestureConfig,
   usePanGesture,
 } from 'react-native-gesture-handler';
 import { PRIORITY_LABELS } from '../constants/categories';
@@ -73,6 +74,13 @@ export const TaskItem: React.FC<TaskItemProps> = React.memo(
     const startXRef = useRef(0);
     const currentXRef = useRef(0);
     const didSwipeRef = useRef(false);
+    const taskRef = useRef(task);
+    const onDeleteRef = useRef(onDelete);
+
+    useEffect(() => {
+      taskRef.current = task;
+      onDeleteRef.current = onDelete;
+    }, [task, onDelete]);
 
     const backdropOpacity = translateX.interpolate({
       inputRange: [-24, 0],
@@ -80,70 +88,90 @@ export const TaskItem: React.FC<TaskItemProps> = React.memo(
       extrapolate: 'clamp',
     });
 
-    const animateTo = (toValue: number) => {
-      isOpenRef.current = toValue < 0;
-      currentXRef.current = toValue;
-      Animated.spring(translateX, {
-        toValue,
-        useNativeDriver: Platform.OS !== 'web',
-        bounciness: 4,
-      }).start();
-    };
+    const animateTo = useCallback(
+      (toValue: number) => {
+        isOpenRef.current = toValue < 0;
+        currentXRef.current = toValue;
+        Animated.spring(translateX, {
+          toValue,
+          useNativeDriver: Platform.OS !== 'web',
+          bounciness: 4,
+        }).start();
+      },
+      [translateX],
+    );
 
-    const requestDeleteWithConfirm = () => {
+    const requestDeleteWithConfirm = useCallback(() => {
+      const currentTask = taskRef.current;
       animateTo(0);
       confirmAction(
         'Удалить задачу?',
-        `Задача «${task.title}» будет удалена без возможности восстановления.`,
-        () => onDelete(task.id),
+        `Задача «${currentTask.title}» будет удалена без возможности восстановления.`,
+        () => onDeleteRef.current(currentTask.id),
       );
-    };
+    }, [animateTo]);
 
-    const panGesture = usePanGesture({
-      disableReanimated: true,
-      activeOffsetX: [-12, 12],
-      failOffsetY: [-10, 10],
-      onBegin: () => {
-        const base = isOpenRef.current ? -ACTION_WIDTH : 0;
-        startXRef.current = base;
-        currentXRef.current = base;
-        didSwipeRef.current = false;
-      },
-      onUpdate: (event) => {
-        if (Math.abs(event.translationX) > 6) {
-          didSwipeRef.current = true;
-        }
-        const nextX = Math.max(
-          -MAX_SWIPE,
-          Math.min(0, startXRef.current + event.translationX),
-        );
-        currentXRef.current = nextX;
-        translateX.setValue(nextX);
-      },
-      onDeactivate: (event) => {
-        if (didSwipeRef.current) {
-          setTimeout(() => {
-            didSwipeRef.current = false;
-          }, 150);
-        }
-        if (event.canceled) {
-          animateTo(isOpenRef.current ? -ACTION_WIDTH : 0);
-          return;
-        }
-        const finalX = currentXRef.current;
-        const isFastFullSwipe = event.velocityX < -1000 && finalX < -70;
+    const panConfig = useMemo<PanGestureConfig>(() => {
+      const config: PanGestureConfig = {
+        disableReanimated: true,
+        activeOffsetX: [-12, 12],
+        failOffsetY: [-10, 10],
+        onBegin: () => {
+          const base = isOpenRef.current ? -ACTION_WIDTH : 0;
+          startXRef.current = base;
+          currentXRef.current = base;
+          didSwipeRef.current = false;
+        },
+        onUpdate: (event) => {
+          if (Math.abs(event.translationX) > 6) {
+            didSwipeRef.current = true;
+          }
+          const nextX = Math.max(
+            -MAX_SWIPE,
+            Math.min(0, startXRef.current + event.translationX),
+          );
+          currentXRef.current = nextX;
+          translateX.setValue(nextX);
+        },
+        onDeactivate: (event) => {
+          if (didSwipeRef.current) {
+            setTimeout(() => {
+              didSwipeRef.current = false;
+            }, 150);
+          }
+          if (event.canceled) {
+            const target = isOpenRef.current ? -ACTION_WIDTH : 0;
+            if (currentXRef.current !== target) {
+              animateTo(target);
+            }
+            return;
+          }
+          const finalX = currentXRef.current;
+          const isFastFullSwipe = event.velocityX < -1000 && finalX < -70;
 
-        if (finalX <= FULL_SWIPE_THRESHOLD || isFastFullSwipe) {
-          requestDeleteWithConfirm();
-          return;
-        }
-        if (finalX <= -44 || (event.velocityX < -400 && finalX < -20)) {
-          animateTo(-ACTION_WIDTH);
-        } else {
-          animateTo(0);
-        }
-      },
-    });
+          if (finalX <= FULL_SWIPE_THRESHOLD || isFastFullSwipe) {
+            requestDeleteWithConfirm();
+            return;
+          }
+          if (finalX <= -44 || (event.velocityX < -400 && finalX < -20)) {
+            animateTo(-ACTION_WIDTH);
+          } else {
+            animateTo(0);
+          }
+        },
+      };
+
+      if (Platform.OS === 'web') {
+        // В RNGH 3.3.0 на Web useGesture вызывает setGestureHandlerConfig после attachReadyHandler,
+        // сбрасывая touchAction из GestureDetector обратно в 'none'.
+        (config as PanGestureConfig & { touchAction?: 'pan-y' }).touchAction =
+          'pan-y';
+      }
+
+      return config;
+    }, [animateTo, requestDeleteWithConfirm, translateX]);
+
+    const panGesture = usePanGesture(panConfig);
 
     const handleCardPress = () => {
       if (didSwipeRef.current) {
@@ -190,7 +218,7 @@ export const TaskItem: React.FC<TaskItemProps> = React.memo(
         </Animated.View>
 
         {/* Сдвигаемая карточка задачи */}
-        <GestureDetector gesture={panGesture}>
+        <GestureDetector gesture={panGesture} touchAction="pan-y">
           <Animated.View
             style={[
               styles.foregroundCard,
